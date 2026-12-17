@@ -15,6 +15,7 @@ function Home() {
   const location = useLocation()
 
   const [products, setProducts] = useState([])
+  const [savedProducts, setSavedProducts] = useState([])
 
   useEffect(() => {
 
@@ -95,7 +96,19 @@ function Home() {
         <p className="home-kicker">THE RETROSWAP EDIT</p>
         <h1>Good finds. <em>Great stories.</em></h1>
         <p>Pre-loved pieces, ready for their next chapter.</p>
+        <button className="home-explore" onClick={() => document.getElementById(`category-${categories[0].id}`)?.scrollIntoView({ behavior: 'smooth' })}>
+          Explore the edit <span aria-hidden="true">↘</span>
+        </button>
       </header>
+
+      <nav className="category-shortcuts" aria-label="Browse categories">
+        <span>Explore by category</span>
+        {categories.map(category => (
+          <button key={category.id} onClick={() => document.getElementById(`category-${category.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            {category.name}<span aria-hidden="true"> ↗</span>
+          </button>
+        ))}
+      </nav>
 
       {categories.map(category => {
 
@@ -143,7 +156,28 @@ function Home() {
                   onClick={() =>
                     navigate(`/product/${product.id}`)
                   }
+                  tabIndex={0}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      navigate(`/product/${product.id}`)
+                    }
+                  }}
                 >
+
+                  <button
+                    className={`home-favourite ${savedProducts.includes(product.id) ? 'is-saved' : ''}`}
+                    aria-label={`${savedProducts.includes(product.id) ? 'Remove' : 'Save'} ${product.name}`}
+                    aria-pressed={savedProducts.includes(product.id)}
+                    onClick={event => {
+                      event.stopPropagation()
+                      setSavedProducts(previous => previous.includes(product.id)
+                        ? previous.filter(id => id !== product.id)
+                        : [...previous, product.id])
+                    }}
+                  >
+                    <span aria-hidden="true">{savedProducts.includes(product.id) ? '♥' : '♡'}</span>
+                  </button>
 
                   <img
                     src={product.image}
@@ -157,6 +191,7 @@ function Home() {
                   <strong className="price">
                     ₹{product.price}
                   </strong>
+                  <span className="home-card-link">Discover this find <span aria-hidden="true">→</span></span>
 
                 </div>
 

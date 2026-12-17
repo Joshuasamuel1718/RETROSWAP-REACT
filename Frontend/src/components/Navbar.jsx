@@ -143,7 +143,10 @@ const handleSearch = (e) => {
     onKeyDown={handleSearch}
   />
 
-  <span className='button'
+  <button
+    type="button"
+    className='button'
+    aria-label="Search products"
     onClick={() => {
       if (searchQuery.trim()) {
         navigate(`/products?search=${encodeURIComponent(searchQuery)}`);
@@ -151,7 +154,7 @@ const handleSearch = (e) => {
     }}
   >
     ⌕
-  </span>
+  </button>
 
 </div>
 

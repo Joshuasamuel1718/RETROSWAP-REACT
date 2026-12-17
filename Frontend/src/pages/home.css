@@ -5,6 +5,12 @@
 .home-intro h1 { position: relative; z-index: 1; margin: 0; font: 800 clamp(30px, 4vw, 48px)/1.12 'Manrope', sans-serif; letter-spacing: -2px; }
 .home-intro h1 em { color: #ad5946; font-style: normal; }
 .home-intro > p:last-child { margin: 12px 0 0; color: #706861; font-size: 14px; }
+.home-explore { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 19px; padding: 10px 15px; border: 1px solid #b65d49; border-radius: 5px; background: #b65d49; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+.home-explore:hover { transform: translateY(-2px); background: #984635; }
+.category-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 35px; }
+.category-shortcuts > span { margin-right: 4px; color: #77746f; font-size: 11px; font-weight: 600; }
+.category-shortcuts button { padding: 8px 12px; border: 1px solid #e6e1da; border-radius: 99px; background: #fff; color: #49443f; font-size: 11px; cursor: pointer; transition: border-color .2s, color .2s, background .2s, transform .2s; }
+.category-shortcuts button:hover { transform: translateY(-1px); border-color: #ba6d59; background: #fbf3ef; color: #a14d3c; }
 .category-section { margin-bottom: 54px; scroll-margin-top: 105px; }
 .home-category-heading { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px 2px; }
 .home-category-heading > span { margin: 0; font-size: 9px; }
@@ -13,11 +19,18 @@
 .category-banner img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
 .category-banner:hover img { transform: scale(1.025); }
 .products-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 17px; }
-.home-product-card { min-width: 0; overflow: hidden; border: 1px solid #eeece7; border-radius: 8px; background: #fff; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.home-product-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid #eeece7; border-radius: 8px; background: #fff; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .home-product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(38,31,25,.1); }
+.home-product-card:focus-visible { outline: 3px solid rgba(181,79,59,.42); outline-offset: 3px; }
 .home-product-card img { display: block; width: 100%; height: 220px; padding: 10px; object-fit: cover; background: #f2f0ec; }
+.home-favourite { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(40,35,30,.08); border-radius: 50%; background: rgba(255,255,255,.92); color: #58514c; font-size: 20px; cursor: pointer; transition: transform .2s, color .2s, background .2s; }
+.home-favourite:hover { transform: scale(1.08); }
+.home-favourite.is-saved { background: #b54f3b; color: #fff; }
 .home-product-card h3 { margin: 12px 14px 5px; overflow: hidden; color: #36332f; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .home-product-card .price { display: block; margin: 0 14px 14px; color: #24211f; font-size: 15px; }
+.home-card-link { display: flex; justify-content: space-between; align-items: center; margin: 0 14px 13px; padding-top: 10px; border-top: 1px solid #f0eeea; color: #a14d3c; font-size: 11px; font-weight: 700; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.home-product-card:hover .home-card-link, .home-product-card:focus-visible .home-card-link { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .home-page *, .home-page *::before, .home-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 @media (max-width: 600px) {
   .home-page { padding: 18px 14px 48px; }
   .home-intro { min-height: 165px; margin-bottom: 28px; border-radius: 9px; }
@@ -25,5 +38,6 @@
   .home-intro h1 { letter-spacing: -1.2px; }
   .products-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .home-product-card img { height: 180px; }
+  .home-card-link { opacity: 1; transform: none; }
   .category-section { margin-bottom: 38px; }
 }
