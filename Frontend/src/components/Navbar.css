@@ -1,168 +1,47 @@
 .navbar {
-  height: 90px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 82px;
   display: flex;
   align-items: center;
-  padding: 0 25px;
-  background: #292929;
-  color: white;
-  gap: 30px;
+  gap: clamp(16px, 2.3vw, 34px);
+  padding: 0 clamp(20px, 5.5vw, 82px);
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #eeece7;
+  box-shadow: 0 5px 20px rgba(35, 30, 24, .035);
+  backdrop-filter: blur(16px);
 }
-
-/* LEFT */
-
-.navbar-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.navbar-left { display: flex; align-items: center; gap: 25px; flex-shrink: 0; }
+.logo-container { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo-img { width: 43px; height: 43px; object-fit: contain; }
+.logo-text { margin: 0; color: #252321; font: 800 21px/1 'Manrope', sans-serif; letter-spacing: -.9px; }
+.category { height: 40px; padding: 0 30px 0 12px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; color: #55514c; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; cursor: pointer; }
+.category:focus, .category:hover { border-bottom-color: #b54f3b; outline: none; }
+.search-box { display: flex; align-items: center; gap: 10px; width: min(34vw, 430px); height: 43px; margin-left: auto; padding: 0 15px; border: 1px solid transparent; border-radius: 7px; background: #f5f4f1; transition: border-color .2s, background .2s; }
+.search-box:focus-within { border-color: #c9b8ac; background: #fff; }
+.search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: #252321; font-size: 13px; }
+.search-box input::placeholder { color: #8a8781; }
+.search-box .button { display: grid; place-items: center; flex: 0 0 25px; border: 0; background: transparent; color: #514d48; font-size: 24px; line-height: 1; cursor: pointer; }
+.navbar-right { display: flex; align-items: center; gap: clamp(13px, 2vw, 27px); }
+.navbar-right button { display: flex; min-width: 43px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 3px 0; border: 0; background: transparent; color: #383530; cursor: pointer; }
+.navbar-right button:hover { color: #b54f3b; }
+.navbar-right img { width: 23px; height: 23px; object-fit: contain; background: transparent; }
+.navbar-right button span { font-size: 10px; font-weight: 600; letter-spacing: .15px; }
+@media (max-width: 800px) {
+  .navbar { min-height: 74px; flex-wrap: wrap; gap: 8px 16px; padding: 10px 20px; }
+  .navbar-left { gap: 12px; }
+  .logo-img { width: 37px; height: 37px; }
+  .logo-text { font-size: 18px; }
+  .category { padding-right: 18px; font-size: 10px; }
+  .search-box { order: 3; width: 100%; height: 39px; margin: 0; }
+  .navbar-right { margin-left: auto; gap: 13px; }
+  .navbar-right button { min-width: 30px; }
+  .navbar-right button span { font-size: 9px; }
 }
-
-.logo-container {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  gap: 5px;
-}
-
-.logo-img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-  cursor: pointer;
-}
-
-.logo-text {
-  font-size: 28px;
-  margin-right: 25px;
-  cursor: pointer;
-}
-
-
-/* CATEGORY */
-
-.category {
-  width: 140px;
-  height: 42px;
-  border-radius: 5px;
-  border: none;
-  padding: 0 15px;
-  font-size: 16px;
-  background: white;
-  color: black;
-}
-
-
-/* SEARCH */
-
-.search-box {
-  margin-left: auto;
-  width: 360px;
-  height: 45px;
-  background: white;
-  border-radius: 25px;
-  display: flex;
-  align-items: center;
-  padding: 0 18px;
-}
-
-.search-box input {
-  flex: 1;
-  border: none;
-  outline: none;
-  font-size: 15px;
-}
-
-.search-box span {
-  color: black;
-  font-size: 27px;
-}
-
-
-/* RIGHT */
-
-.navbar-right {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-.button {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-
-/* Remove default button/link styling */
-
-.navbar-right button,
-.navbar-right a {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-
-/* ALL ICONS */
-
-.navbar-right img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  display: block;
-}
-
-
-/* SELL */
-
-.sell img {
-  width: 35px;
-  height: 35px;
-}
-
-
-/* CART */
-
-.cart img {
-  width: 36px;
-  height: 36px;
-}
-
-
-/* USER */
-
-.profile img {
-  width: 38px;
-  height: 38px;
-}
-.edit-field input:disabled {
-    background: #eee;
-    color: #777;
-    cursor: not-allowed;
-}
-
-
-/* Optional login button */
-
-.login {
-  text-decoration: none;
-  color: black;
-  background: white;
-  padding: 13px 28px;
-  border-radius: 25px;
-}
-.navbar-right img {
-  background: white;
-  width: 36px;
-  height: 36px;
+@media (max-width: 420px) {
+  .navbar { padding-right: 14px; padding-left: 14px; }
+  .navbar-left { gap: 6px; }
+  .category { max-width: 98px; padding-left: 7px; }
+  .navbar-right { gap: 9px; }
 }

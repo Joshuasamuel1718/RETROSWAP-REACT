@@ -82,7 +82,7 @@ const handleSearch = (e) => {
         >
 
           <img
-            src={RetroshopLogo}n
+            src={RetroshopLogo}
             alt="RetroSwap"
             className="logo-img"
           />
@@ -171,6 +171,7 @@ const handleSearch = (e) => {
             src={sellLogo}
             alt="Sell"
           />
+          <span>Sell</span>
 
         </button>
 
@@ -186,6 +187,7 @@ const handleSearch = (e) => {
             src={cartLogo}
             alt="Cart"
           />
+          <span>Bag</span>
 
         </button>
 
@@ -201,6 +203,7 @@ const handleSearch = (e) => {
             src={userLogo}
             alt="Profile"
           />
+          <span>Profile</span>
 
         </button>
 

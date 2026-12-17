@@ -89,7 +89,13 @@ function Home() {
 
 
   return (
-    <div className="products-page">
+    <div className="home-page">
+
+      <header className="home-intro">
+        <p className="home-kicker">THE RETROSWAP EDIT</p>
+        <h1>Good finds. <em>Great stories.</em></h1>
+        <p>Pre-loved pieces, ready for their next chapter.</p>
+      </header>
 
       {categories.map(category => {
 
@@ -110,6 +116,11 @@ function Home() {
 
             {/* CATEGORY BANNER */}
 
+            <div className="home-category-heading">
+              <span>CURATED FOR YOU</span>
+              <h2>{category.name}</h2>
+            </div>
+
             <div className="category-banner">
 
               <img
@@ -127,7 +138,7 @@ function Home() {
               {categoryProducts.map(product => (
 
                 <div
-                  className="product-card"
+                  className="home-product-card"
                   key={product.id}
                   onClick={() =>
                     navigate(`/product/${product.id}`)

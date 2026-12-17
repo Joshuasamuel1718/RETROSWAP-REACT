@@ -7,7 +7,7 @@ function Cart() {
 
     const [cartItems, setCartItems] = useState([])
     const [loading, setLoading] = useState(true)
-const navigate = useNavigate();
+    const navigate = useNavigate();
 
 const handleCheckout = () => {
     navigate("/checkout");
