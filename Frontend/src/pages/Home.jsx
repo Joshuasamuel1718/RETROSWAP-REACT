@@ -93,7 +93,7 @@ function Home() {
     <div className="home-page">
 
       <header className="home-intro">
-        <p className="home-kicker">THE RETROSWAP EDIT</p>
+        <p className="home-kicker">THE RETROSWAP</p>
         <h1>Good finds. <em>Great stories.</em></h1>
         <p>Pre-loved pieces, ready for their next chapter.</p>
         <button className="home-explore" onClick={() => document.getElementById(`category-${categories[0].id}`)?.scrollIntoView({ behavior: 'smooth' })}>
