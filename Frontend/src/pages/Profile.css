@@ -148,3 +148,11 @@
 
     padding: 20px 55px;
 }
+
+@media (max-width: 520px) {
+    .profile-page { min-height: calc(100dvh - 74px); padding: 28px 14px; }
+    .profile-card { width: 100%; max-width: 450px; padding: 27px 20px; }
+    .profile-card h1 { margin-bottom: 22px; font-size: 26px; }
+    .profile-card p { overflow-wrap: anywhere; font-size: 15px; }
+    .profile-actions button { min-height: 48px; }
+}

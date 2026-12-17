@@ -91,3 +91,11 @@
 .cancel-btn:hover {
     background: #ccc;
 }
+
+@media (max-width: 520px) {
+    .edit-overlay { align-items: flex-start; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); }
+    .edit-profile-box { width: 100%; max-width: 420px; margin: auto; padding: 22px 18px; }
+    .edit-field input { min-height: 46px; font-size: 16px; }
+    .edit-buttons { position: sticky; bottom: 0; padding-top: 12px; background: white; }
+    .edit-buttons button { min-height: 44px; }
+}

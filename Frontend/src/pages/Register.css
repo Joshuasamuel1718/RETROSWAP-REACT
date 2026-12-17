@@ -77,3 +77,11 @@
 .login-text a:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 520px) {
+  .register-page { min-height: calc(100dvh - 74px); align-items: flex-start; padding: 24px 14px max(24px, env(safe-area-inset-bottom)); }
+  .register-card { width: 100%; max-width: 420px; padding: 27px 20px; border-radius: 12px; }
+  .register-card h1 { font-size: 26px; }
+  .register-card input { height: 50px; font-size: 16px; }
+  .register-card button { min-height: 48px; }
+}

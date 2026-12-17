@@ -75,3 +75,13 @@
 .order-status {
     color: #222;
 }
+
+@media (max-width: 650px) {
+    .orders-page { padding: 26px 14px; }
+    .orders-page h1 { margin-bottom: 22px; font-size: 26px; }
+    .order-card { padding: 17px; border-radius: 10px; }
+    .order-header, .order-details { align-items: flex-start; gap: 14px; }
+    .order-header { flex-wrap: wrap; }
+    .order-details { flex-wrap: wrap; }
+    .order-header strong, .order-details strong { overflow-wrap: anywhere; font-size: 14px; }
+}

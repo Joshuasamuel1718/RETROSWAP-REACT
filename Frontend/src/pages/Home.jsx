@@ -97,7 +97,7 @@ function Home() {
         <h1>Good finds. <em>Great stories.</em></h1>
         <p>Pre-loved pieces, ready for their next chapter.</p>
         <button className="home-explore" onClick={() => document.getElementById(`category-${categories[0].id}`)?.scrollIntoView({ behavior: 'smooth' })}>
-          Explore the edit <span aria-hidden="true">↘</span>
+          Explore the collection <span aria-hidden="true">↘</span>
         </button>
       </header>
 

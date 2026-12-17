@@ -84,3 +84,11 @@
 .place-order-btn:hover {
     opacity: 0.85;
 }
+
+@media (max-width: 600px) {
+    .checkout-page { min-height: calc(100dvh - 74px); align-items: flex-start; padding: 22px 14px max(22px, env(safe-area-inset-bottom)); }
+    .checkout-box { width: 100%; max-width: 440px; padding: 22px 18px; border-radius: 14px; }
+    .payment-option { min-height: 48px; font-size: 15px; }
+    .payment-option input { width: 20px; height: 20px; }
+    .place-order-btn { min-height: 48px; }
+}

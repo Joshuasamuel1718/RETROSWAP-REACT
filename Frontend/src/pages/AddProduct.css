@@ -116,3 +116,12 @@
   color: #c62828;
   font-size: 14px;
 }
+
+@media (max-width: 600px) {
+  .add-product-page { min-height: calc(100dvh - 74px); padding: 20px 12px max(24px, env(safe-area-inset-bottom)); }
+  .add-product-card { width: 100%; max-width: 550px; padding: 25px 18px; border-radius: 12px; }
+  .add-product-card h1 { font-size: 25px; }
+  .add-product-subtitle { margin-bottom: 22px; font-size: 14px; }
+  .add-product-card input, .add-product-card textarea, .add-product-card select { font-size: 16px; }
+  .add-product-card button { min-height: 48px; }
+}
